@@ -45,7 +45,7 @@ export function PageHero({ title, subheading, ctaLabel = 'Get Started', ctaHref,
           transition={{ duration: 0.5 }}
           className="font-serif text-sm uppercase tracking-[0.3em] text-[#c9a227]"
         >
-          Arambhya Financial Services
+          Nigam Financial Services
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 24 }}

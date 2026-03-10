@@ -21,12 +21,12 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Arambhya Financial Services | Secure Your Future with Confidence',
-    template: '%s | Arambhya Financial Services',
+    default: 'Nigam Financial Services | Secure Your Future with Confidence',
+    template: '%s | Nigam Financial Services',
   },
   description:
     'Premium insurance and financial solutions. Life, Health, Motor, Business insurance and Investment plans. Trust, transparency, and fast claims.',
-  keywords: ['insurance', 'financial services', 'life insurance', 'health insurance', 'motor insurance', 'Arambhya'],
+  keywords: ['insurance', 'financial services', 'life insurance', 'health insurance', 'motor insurance', 'Nigam'],
   openGraph: {
     type: 'website',
     locale: 'en_IN',
@@ -41,7 +41,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`scroll-smooth ${cormorant.variable} ${inter.variable}`} suppressHydrationWarning>
-      <body className="min-h-screen bg-[#0a0a0a] font-sans text-zinc-100 antialiased" suppressHydrationWarning>
+      <body className="min-h-screen bg-[var(--background)] font-sans text-zinc-100 antialiased" suppressHydrationWarning>
         <Navbar />
         <main className="pt-[72px]">{children}</main>
         <Footer />

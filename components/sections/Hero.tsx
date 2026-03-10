@@ -7,7 +7,7 @@ const HERO_VIDEO_SRC = '/Arambhya_financial_services___add_the_company_name_7352
 
 export function Hero() {
   return (
-    <section className="relative min-h-[90vh] overflow-hidden bg-[#0a0a0a]">
+    <section className="relative min-h-[90vh] overflow-hidden bg-[var(--background)]">
       <div className="absolute inset-0 min-h-[90vh]">
         <video
           autoPlay
@@ -32,17 +32,17 @@ export function Hero() {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.2 }}
       />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(201,162,39,0.08),transparent)]" />
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#c9a227]/40 to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,var(--gold-muted),transparent)]" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--gold)]/40 to-transparent" />
 
       <div className="relative mx-auto flex min-h-[90vh] max-w-7xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6 lg:px-8">
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="font-serif text-sm uppercase tracking-[0.3em] text-[#c9a227]"
+          className="font-serif text-sm uppercase tracking-[0.3em] text-[var(--gold)]"
         >
-          Arambhya Financial Services
+          Nigam Financial Services
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 24 }}

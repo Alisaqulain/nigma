@@ -82,25 +82,25 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     name: 'Rajesh Kumar',
     role: 'Business Owner',
-    content: 'Arambhya helped me secure comprehensive business insurance. Professional, transparent, and truly caring about our needs.',
+    content: 'Nigam Financial Services helped me secure comprehensive business insurance. Professional, transparent, and truly caring about our needs.',
     avatar: IMAGES.testimonials[0],
   },
   {
     name: 'Priya Sharma',
     role: 'Individual Policyholder',
-    content: 'From quote to claim, the experience was seamless. I recommend Arambhya to everyone looking for reliable insurance.',
+    content: 'From quote to claim, the experience was seamless. I recommend Nigam to everyone looking for reliable insurance.',
     avatar: IMAGES.testimonials[1],
   },
   {
     name: 'Vikram Mehta',
     role: 'Family Plan Holder',
-    content: 'Our family\'s health and life policies are with Arambhya. The advisors took time to explain every detail. Exceptional service.',
+    content: 'Our family\'s health and life policies are with Nigam. The advisors took time to explain every detail. Exceptional service.',
     avatar: IMAGES.testimonials[2],
   },
 ];
 
 export const TIMELINE: TimelineItem[] = [
-  { year: '2010', title: 'Foundation', description: 'Arambhya Financial Services was founded with a vision to make insurance accessible and trustworthy.' },
+  { year: '2010', title: 'Foundation', description: 'Nigam Financial Services was founded with a vision to make insurance accessible and trustworthy.' },
   { year: '2013', title: 'Expansion', description: 'Expanded to 5 cities with a growing team of certified advisors.' },
   { year: '2017', title: 'Digital First', description: 'Launched digital quote and policy management for customer convenience.' },
   { year: '2020', title: 'Industry Recognition', description: 'Awarded for excellence in customer service and claim settlement ratio.' },
@@ -123,11 +123,11 @@ export const POLICY_TYPES = [
 ];
 
 export const CONTACT_INFO = {
-  email: 'contact@arambhyafinancial.com',
-  phones: ['+91 91136 61064', '+91 877 780 1221'],
-  address: 'JC2G+984 Rajarhat, Kolkata, West Bengal',
-  coordinates: { lat: 22.600889, lng: 88.425833 },
-  mapEmbedUrl: 'https://www.google.com/maps?q=22.600889,88.425833&z=16&output=embed',
+  email: 'sonun170@gmail.com',
+  phones: ['+91 75238 82825', '+91 73981 85680'],
+  address: 'Shiv Nagar Colony, Tadia Chakbihi, Sarnath, Varanasi, Uttar Pradesh 221007',
+  coordinates: { lat: 25.3828, lng: 83.0222 },
+  mapEmbedUrl: 'https://www.google.com/maps?q=25.3828,83.0222&z=16&output=embed',
 };
 
 export const LOAN_TYPES = [

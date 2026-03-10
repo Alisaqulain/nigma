@@ -6,8 +6,13 @@
 const UNSPLASH = 'https://images.unsplash.com';
 
 export const IMAGES = {
+  logo: '/log1.jpeg',
   hero: `${UNSPLASH}/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1920&q=80`,
   about: `${UNSPLASH}/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80`,
+  founders: {
+    sonu: '/sonu.jpeg',
+    savita: '/savita.jpeg',
+  },
   services: {
     life: `${UNSPLASH}/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=600&q=80`,
     health: `${UNSPLASH}/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80`,

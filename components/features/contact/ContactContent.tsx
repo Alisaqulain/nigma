@@ -13,7 +13,7 @@ export function ContactContent() {
       <div className="absolute inset-0">
         <Image
           src={IMAGES.contact}
-          alt="Modern office interior - Arambhya Financial Services contact"
+          alt="Modern office interior - Nigam Financial Services contact"
           fill
           className="object-cover object-center"
           sizes="100vw"
@@ -89,7 +89,7 @@ export function ContactContent() {
                     allowFullScreen
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title="Arambhya Financial Services - Rajarhat, Kolkata location map"
+                    title="Nigam Financial Services - Sarnath, Varanasi, Kolkata location map"
                     className="min-h-[280px] w-full"
                   />
                 </div>

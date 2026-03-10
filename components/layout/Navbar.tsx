@@ -6,9 +6,10 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '@/utils/constants';
+import { IMAGES } from '@/utils/images';
 import { Button } from '@/components/ui/Button';
 
-const LOGO_SRC = '/WhatsApp_Image_2026-02-26_at_9.39.18_PM-removebg-preview (1).png';
+const LOGO_SRC = IMAGES.logo;
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -33,7 +34,7 @@ export function Navbar() {
         <Link href="/" className="flex items-center gap-2 shrink-0">
           <Image
             src={LOGO_SRC}
-            alt="Arambhya Financial Services"
+            alt="Nigam Financial Services"
             width={200}
             height={80}
             className="h-14 w-auto object-contain sm:h-16 lg:h-20"
@@ -46,10 +47,10 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="group relative whitespace-nowrap text-sm font-medium text-zinc-300 transition-colors hover:text-[#c9a227]"
+              className="group relative whitespace-nowrap text-sm font-medium text-zinc-300 transition-colors hover:text-[var(--gold)]"
             >
               {link.label}
-              <span className="absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-[#c9a227] transition-transform duration-300 group-hover:scale-x-100" />
+              <span className="absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-[var(--gold)] transition-transform duration-300 group-hover:scale-x-100" />
             </Link>
           ))}
         </div>
@@ -76,7 +77,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="glass border-t border-[rgba(201,162,39,0.15)] md:hidden"
+            className="glass border-t border-[var(--border)] md:hidden"
           >
             <div className="flex flex-col gap-2 px-4 py-4">
               {NAV_LINKS.map((link) => (
@@ -84,7 +85,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="rounded-lg px-4 py-3 text-zinc-300 hover:bg-white/5 hover:text-[#c9a227]"
+                  className="rounded-lg px-4 py-3 text-zinc-300 hover:bg-white/5 hover:text-[var(--gold)]"
                 >
                   {link.label}
                 </Link>
