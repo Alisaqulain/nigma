@@ -4,7 +4,8 @@ import { QuoteContent } from '@/components/features/quote/QuoteContent';
 
 export const metadata: Metadata = {
   title: 'Get a Quote',
-  description: 'Request a personalized insurance quote from Nigam Financial Services. Life, Health, Motor, Business & Investment plans.',
+  description:
+    'Get a free insurance quote from Nigam Financial Services, Varanasi. Life, Health, Motor, Business & Investment plans. Quick, transparent, and tailored to you.',
 };
 
 function QuoteLoading() {

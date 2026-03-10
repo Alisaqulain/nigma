@@ -30,14 +30,14 @@ export function Navbar() {
         isScrolled ? 'glass shadow-premium' : 'bg-transparent'
       }`}
     >
-      <nav className="relative mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2 shrink-0">
+      <nav className="relative mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-0 lg:px-8 min-h-[64px] sm:min-h-[72px] lg:min-h-[80px]" aria-label="Main navigation">
+        <Link href="/" className="flex items-center gap-2 shrink-0 min-h-[44px] min-w-[44px] items-center justify-start" aria-label="Nigam Financial Services - Home">
           <Image
             src={LOGO_SRC}
-            alt="Nigam Financial Services"
+            alt=""
             width={200}
             height={80}
-            className="h-14 w-auto object-contain sm:h-16 lg:h-20"
+            className="h-12 w-auto max-w-[160px] object-contain sm:h-16 sm:max-w-[200px] lg:h-20"
             priority
           />
         </Link>
@@ -63,9 +63,10 @@ export function Navbar() {
 
         <button
           type="button"
-          className="rounded-lg p-2 text-zinc-300 hover:bg-white/5 md:hidden"
+          className="rounded-lg p-3 text-zinc-300 hover:bg-white/5 md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle menu"
+          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isMobileMenuOpen}
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -79,13 +80,13 @@ export function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             className="glass border-t border-[var(--border)] md:hidden"
           >
-            <div className="flex flex-col gap-2 px-4 py-4">
+            <div className="flex flex-col gap-1 px-4 py-4 pb-6 max-h-[calc(100vh-80px)] overflow-y-auto">
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="rounded-lg px-4 py-3 text-zinc-300 hover:bg-white/5 hover:text-[var(--gold)]"
+                  className="rounded-lg px-4 py-3.5 text-zinc-300 hover:bg-white/5 hover:text-[var(--gold)] min-h-[48px] flex items-center"
                 >
                   {link.label}
                 </Link>
@@ -93,7 +94,7 @@ export function Navbar() {
               <Button
                 href="/quote"
                 variant="gold"
-                className="mt-2 w-full justify-center"
+                className="mt-3 w-full justify-center min-h-[48px]"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 Get a Quote

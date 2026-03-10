@@ -22,7 +22,7 @@ const item = {
 
 export function ServicesOverview() {
   return (
-    <section className="relative bg-[#0f0f0f] py-20 sm:py-24 lg:py-28">
+    <section className="relative bg-section py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -58,7 +58,7 @@ export function ServicesOverview() {
         >
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 font-semibold text-[#c9a227] transition-colors hover:text-[#d4af37]"
+            className="inline-flex items-center gap-2 font-semibold text-[var(--gold)] transition-colors hover:text-[var(--gold-light)]"
           >
             View all services
             <Icon name="chevron-right" size={20} />
@@ -74,7 +74,7 @@ function ServiceCard({ service }: { service: Service }) {
     <motion.div
       variants={item}
       whileHover={{ y: -4 }}
-      className="group gold-border rounded-xl overflow-hidden bg-[#0a0a0a]/80 shadow-premium transition-all duration-300 hover:shadow-gold"
+            className="group gold-border rounded-xl overflow-hidden bg-[var(--surface-card)] shadow-premium transition-all duration-300 hover:shadow-gold"
     >
       {service.image && (
         <div className="relative aspect-[16/10] w-full">
@@ -85,15 +85,15 @@ function ServiceCard({ service }: { service: Service }) {
             className="object-cover transition-transform duration-500 group-hover:scale-105"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent" />
-          <div className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[rgba(201,162,39,0.2)] text-[#c9a227] backdrop-blur-sm">
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface-card)] via-transparent to-transparent" />
+          <div className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--gold-muted)] text-[var(--gold)] backdrop-blur-sm">
             <Icon name={service.icon} size={20} />
           </div>
         </div>
       )}
       <div className="p-6">
         {!service.image && (
-          <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[rgba(201,162,39,0.15)] text-[#c9a227] transition-colors group-hover:bg-[rgba(201,162,39,0.25)]">
+          <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[var(--gold-muted)] text-[var(--gold)] transition-colors group-hover:bg-[var(--gold)]/20">
             <Icon name={service.icon} size={24} />
           </div>
         )}
@@ -101,7 +101,7 @@ function ServiceCard({ service }: { service: Service }) {
         <p className="mt-2 text-sm text-zinc-400">{service.description}</p>
         <Link
           href={service.href}
-          className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-[#c9a227] transition-colors hover:text-[#d4af37]"
+          className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-[var(--gold)] transition-colors hover:text-[var(--gold-light)]"
         >
           Learn More
           <Icon name="chevron-right" size={16} />

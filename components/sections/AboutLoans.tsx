@@ -14,7 +14,7 @@ export function AboutLoans() {
   const highlightLoans = LOAN_TYPES.filter((loan) => HIGHLIGHT_LOAN_IDS.includes(loan.id));
 
   return (
-    <section className="relative bg-[#0a0a0a] py-20 sm:py-24 lg:py-28">
+    <section className="relative bg-section-alt py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -41,7 +41,7 @@ export function AboutLoans() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08 }}
                 whileHover={{ y: -4 }}
-                className="group gold-border rounded-xl overflow-hidden bg-[#0f0f0f] shadow-premium transition-all duration-300 hover:shadow-gold"
+                className="group gold-border rounded-xl overflow-hidden bg-[var(--surface-card)] shadow-premium transition-all duration-300 hover:shadow-gold"
               >
                 {cardImage && (
                   <Link href="/loans" className="block relative aspect-[16/10] w-full">
@@ -53,21 +53,21 @@ export function AboutLoans() {
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       unoptimized
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f] via-transparent to-transparent" />
-                    <div className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[rgba(201,162,39,0.2)] text-[#c9a227] backdrop-blur-sm">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface-card)] via-transparent to-transparent" />
+                    <div className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--gold-muted)] text-[var(--gold)] backdrop-blur-sm">
                       <Icon name={loan.icon} size={20} />
                     </div>
                   </Link>
                 )}
                 <div className="p-6">
                   {!cardImage && (
-                    <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[rgba(201,162,39,0.15)] text-[#c9a227] transition-colors group-hover:bg-[rgba(201,162,39,0.25)]">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[var(--gold-muted)] text-[var(--gold)] transition-colors group-hover:bg-[var(--gold)]/20">
                       <Icon name={loan.icon} size={24} />
                     </div>
                   )}
                   <h3 className="mt-4 font-serif text-xl font-semibold text-white">{loan.title}</h3>
                   <p className="mt-2 text-sm text-zinc-400">{loan.description}</p>
-                  <span className="mt-3 inline-block rounded-lg bg-[rgba(201,162,39,0.15)] px-2.5 py-1 text-xs font-medium text-[#c9a227]">
+                  <span className="mt-3 inline-block rounded-lg bg-[var(--gold-muted)] px-2.5 py-1 text-xs font-medium text-[var(--gold)]">
                     {loan.rate}
                   </span>
                 </div>

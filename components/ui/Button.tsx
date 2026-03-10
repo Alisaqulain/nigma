@@ -22,7 +22,7 @@ const variantClasses: Record<ButtonVariant, string> = {
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ variant = 'gold', href, children, className = '', asChild, ...props }, ref) => {
     const base =
-      'inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#c9a227] focus:ring-offset-2 focus:ring-offset-[#0a0a0a] disabled:opacity-50 active:scale-[0.98] hover:scale-[1.02] ' +
+      'inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 min-h-[48px] font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[var(--gold)] focus:ring-offset-2 focus:ring-offset-[var(--background)] disabled:opacity-50 active:scale-[0.98] hover:scale-[1.02] ' +
       variantClasses[variant] +
       ' ' +
       className;

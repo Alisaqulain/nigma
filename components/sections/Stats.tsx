@@ -12,13 +12,13 @@ const stats = [
 
 export function Stats() {
   return (
-    <section className="relative border-y border-[rgba(201,162,39,0.15)] bg-[#0a0a0a] py-12 sm:py-16">
+    <section className="relative border-y border-[var(--border)] bg-section-alt py-8 sm:py-12 lg:py-16" aria-label="Company statistics">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="grid grid-cols-2 gap-8 lg:grid-cols-4"
+          className="grid grid-cols-2 gap-6 sm:gap-8 lg:grid-cols-4"
         >
           {stats.map((stat, index) => (
             <motion.div
@@ -29,10 +29,10 @@ export function Stats() {
               transition={{ delay: index * 0.1 }}
               className="text-center"
             >
-              <p className="font-serif text-3xl font-semibold text-[#c9a227] sm:text-4xl">
+              <p className="font-serif text-2xl font-semibold text-[var(--gold)] sm:text-3xl md:text-4xl">
                 <AnimatedCounter end={stat.value} suffix={stat.suffix} duration={2} />
               </p>
-              <p className="mt-1 text-sm text-zinc-400">{stat.label}</p>
+              <p className="mt-1 text-xs sm:text-sm text-zinc-400">{stat.label}</p>
             </motion.div>
           ))}
         </motion.div>

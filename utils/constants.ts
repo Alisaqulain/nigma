@@ -1,5 +1,8 @@
 import type { NavLink, Service, WhyUsItem, Testimonial, TimelineItem, CoreValue } from '@/types';
 
+/** Base URL for SEO (canonical, Open Graph). Set in env NEXT_PUBLIC_SITE_URL or leave empty for relative. */
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? '';
+
 export const NAV_LINKS: NavLink[] = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },

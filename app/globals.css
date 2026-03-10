@@ -1,20 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  /* Golden dark blue theme – matches Aarambh logo */
-  --background: #0c1222;
-  --surface: #111827;
-  --surface-elevated: #1a2744;
+  /* Golden dark blue theme – premium financial look */
+  --background: #080d18;
+  --background-mid: #0c1222;
+  --surface: #0f1625;
+  --surface-elevated: #151d2e;
+  --surface-card: #131b2a;
   --foreground: #fafafa;
   --gold: #c9a227;
   --gold-light: #d4af37;
   --gold-dark: #a68b1e;
-  --gold-muted: rgba(201, 162, 39, 0.15);
-  --blue-dark: #0c1222;
-  --blue-mid: #1a2744;
-  --black: #0c1222;
-  --black-light: #111827;
-  --border: rgba(201, 162, 39, 0.25);
+  --gold-muted: rgba(201, 162, 39, 0.12);
+  --gold-glow: rgba(201, 162, 39, 0.06);
+  --blue-dark: #080d18;
+  --blue-mid: #151d2e;
+  --border: rgba(201, 162, 39, 0.22);
   --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
@@ -36,12 +37,82 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  /* Layered premium background: base + gradient depth + subtle glow + mesh */
+  background-image:
+    linear-gradient(rgba(201, 162, 39, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 162, 39, 0.015) 1px, transparent 1px),
+    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(21, 29, 46, 0.92), transparent 50%),
+    radial-gradient(ellipse 80% 50% at 80% 50%, var(--gold-glow), transparent 45%),
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(15, 22, 37, 0.85), transparent 50%),
+    linear-gradient(180deg, var(--background) 0%, var(--background-mid) 38%, var(--background) 100%);
+  background-size: 56px 56px, 56px 56px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+  min-height: 100vh;
+  /* Safe area for notched devices */
+  padding-left: env(safe-area-inset-left, 0);
+  padding-right: env(safe-area-inset-right, 0);
+}
+
+/* Section backgrounds – alternating depth */
+.bg-section {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--background-mid) 100%);
+  position: relative;
+}
+.bg-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, var(--gold-glow), transparent 60%);
+  pointer-events: none;
+}
+.bg-section-alt {
+  background: linear-gradient(180deg, var(--background-mid) 0%, var(--surface) 50%, var(--background-mid) 100%);
+  position: relative;
+}
+.bg-section-alt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 50% 100%, var(--gold-glow), transparent 55%);
+  pointer-events: none;
+}
+.bg-section-glow {
+  position: relative;
+  background: var(--background-mid);
+}
+.bg-section-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 70% at 50% 50%, var(--gold-glow), transparent 50%);
+  pointer-events: none;
+}
+.bg-mesh {
+  background-image:
+    linear-gradient(rgba(201, 162, 39, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 162, 39, 0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Tap highlight for touch devices */
+@media (hover: none) {
+  a, button {
+    -webkit-tap-highlight-color: rgba(201, 162, 39, 0.2);
+  }
+}
+
+/* Prevent zoom on input focus on iOS */
+@media screen and (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
 }
 
 h1, h2, h3, .font-serif {
@@ -52,10 +123,10 @@ h1, h2, h3, .font-serif {
   font-family: var(--font-serif);
 }
 
-/* Gold gradient border utility */
+/* Gold gradient border utility – fill uses surface-card when no bg is set */
 .gold-border {
   border: 1px solid transparent;
-  background: linear-gradient(var(--surface), var(--surface)) padding-box,
+  background: linear-gradient(var(--surface-card), var(--surface-card)) padding-box,
     linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold-dark)) border-box;
 }
 
@@ -70,7 +141,7 @@ h1, h2, h3, .font-serif {
 
 /* Glassmorphism */
 .glass {
-  background: rgba(10, 10, 10, 0.7);
+  background: rgba(12, 18, 34, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(201, 162, 39, 0.15);
@@ -110,4 +181,27 @@ h1, h2, h3, .font-serif {
   background: var(--gold-muted);
   color: var(--gold-light);
   border-color: var(--gold-light);
+}
+
+/* Screen reader only - visible on focus for accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.sr-only:focus {
+  position: absolute;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 1rem;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
 }
